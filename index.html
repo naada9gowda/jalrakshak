@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JalRakshak</title><link rel="stylesheet" href="style.css"></head><body>
+<header><h1>JalRakshak</h1><p>AI-assisted unsafe water reporting and risk alerts &middot; SDG 6</p></header>
+<nav>
+  <button data-tab="home" class="on">Dashboard</button>
+  <button data-tab="report">Report a problem</button>
+  <button data-tab="test">Check water quality</button>
+  <button data-tab="about">About the AI</button>
+</nav>
+<main>
+<section id="home">
+  <div class="stats" id="stats"></div>
+  <h2>Area risk ranking</h2><div id="areas"></div>
+  <h2>Recent reports</h2>
+  <table><thead><tr><th>Area</th><th>Report</th><th>AI category</th><th>Urgency</th></tr></thead><tbody id="rows"></tbody></table>
+  <p class="muted">Entries marked "sample" are demonstration data. <button id="reset" class="link">Reset demo data</button></p>
+</section>
+<section id="report" hidden>
+  <h2>Report a water problem</h2>
+  <label>Area / locality<input id="area" placeholder="e.g. Gandhi Nagar"></label>
+  <label>Describe the problem (in English)<textarea id="text" rows="4" placeholder="e.g. Drain water is mixing with our tap water and children are sick"></textarea></label>
+  <button id="send" class="primary">Analyse and submit</button>
+  <div id="result"></div>
+</section>
+<section id="test" hidden>
+  <h2>Check water quality</h2>
+  <p class="muted">Enter results from a test kit or lab report. Leave a box empty if not tested.</p>
+  <div class="grid">
+    <label>pH<input id="ph" type="number" step="0.1" min="0" max="14"></label>
+    <label>Turbidity (NTU)<input id="turbidity" type="number" step="0.1" min="0"></label>
+    <label>TDS (mg/L)<input id="tds" type="number" min="0"></label>
+    <label>E. coli<select id="ecoli"><option value="">Not tested</option><option value="absent">Absent</option><option value="present">Present</option></select></label>
+  </div>
+  <button id="check" class="primary">Check water</button>
+  <div id="quality"></div>
+</section>
+<section id="about" hidden>
+  <h2>How the AI works</h2>
+  <p>A <b>Multinomial Naive Bayes</b> classifier reads the words in a report and predicts one of five problem types. It was trained on example sentences written for this prototype.</p>
+  <p>Urgency is a transparent point score: a base value for the problem type plus points for warning words.</p>
+  <p>The water quality checker is rule-based, using limits from IS 10500:2012.</p>
+  <div id="accuracy" class="card"></div>
+  <p class="muted">Prototype only. It does not replace laboratory testing, a doctor or the water authority. Reports stay in this browser and are not sent to anyone.</p>
+</section>
+</main>
+<script src="data.js"></script><script src="model.js"></script><script src="app.js"></script>
+</body></html>
